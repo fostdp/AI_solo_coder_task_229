@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>心愿便利贴墙</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="toolbar">
+    <div class="toolbar-section">
+      <button id="template-btn" class="toolbar-btn" title="选择模板">📋 模板</button>
+      <button id="drawing-btn" class="toolbar-btn" title="手绘涂鸦">🖌️ 涂鸦</button>
+      <button id="zone-btn" class="toolbar-btn" title="私密分区">🔒 分区</button>
+    </div>
+    <div class="toolbar-section filter-section">
+      <label for="tag-filter">筛选标签:</label>
+      <select id="tag-filter" class="toolbar-select">
+        <option value="all">全部</option>
+      </select>
+      <div class="current-zone-display">
+        <span id="current-zone-name">公共区域</span>
+        <button id="exit-zone-btn" class="toolbar-btn hidden">退出分区</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="wall"></div>
+
+  <div id="color-picker" class="hidden">
+    <div class="color-options">
+      <div class="color-option" data-color="#FFEB3B" style="background: #FFEB3B;"></div>
+      <div class="color-option" data-color="#FF9800" style="background: #FF9800;"></div>
+      <div class="color-option" data-color="#F44336" style="background: #F44336;"></div>
+      <div class="color-option" data-color="#E91E63" style="background: #E91E63;"></div>
+      <div class="color-option" data-color="#9C27B0" style="background: #9C27B0;"></div>
+      <div class="color-option" data-color="#673AB7" style="background: #673AB7;"></div>
+      <div class="color-option" data-color="#3F51B5" style="background: #3F51B5;"></div>
+      <div class="color-option" data-color="#2196F3" style="background: #2196F3;"></div>
+      <div class="color-option" data-color="#03A9F4" style="background: #03A9F4;"></div>
+      <div class="color-option" data-color="#00BCD4" style="background: #00BCD4;"></div>
+      <div class="color-option" data-color="#009688" style="background: #009688;"></div>
+      <div class="color-option" data-color="#4CAF50" style="background: #4CAF50;"></div>
+      <div class="color-option" data-color="#8BC34A" style="background: #8BC34A;"></div>
+      <div class="color-option" data-color="#CDDC39" style="background: #CDDC39;"></div>
+      <div class="color-option" data-color="#FFC107" style="background: #FFC107;"></div>
+      <div class="color-option" data-color="#795548" style="background: #795548;"></div>
+    </div>
+  </div>
+
+  <div id="template-modal" class="modal hidden">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>选择模板</h3>
+        <button class="modal-close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div id="template-list" class="template-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="zone-modal" class="modal hidden">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>私密分区</h3>
+        <button class="modal-close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="zone-section">
+          <h4>创建新分区</h4>
+          <input type="text" id="new-zone-name" placeholder="分区名称">
+          <input type="password" id="new-zone-password" placeholder="密码 (可选)">
+          <button id="create-zone-btn" class="toolbar-btn">创建分区</button>
+        </div>
+        <div class="zone-section">
+          <h4>现有分区</h4>
+          <div id="zone-list"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="password-modal" class="modal hidden">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>输入密码</h3>
+      </div>
+      <div class="modal-body">
+        <p id="password-zone-name"></p>
+        <input type="password" id="zone-password-input" placeholder="请输入密码">
+        <button id="submit-zone-password" class="toolbar-btn">确认</button>
+        <p id="password-error" class="error-text hidden">密码错误</p>
+      </div>
+    </div>
+  </div>
+
+  <div id="drawing-modal" class="modal hidden">
+    <div class="modal-content drawing-modal">
+      <div class="modal-header">
+        <h3>手绘涂鸦</h3>
+        <button class="modal-close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="drawing-tools">
+          <label>颜色: <input type="color" id="drawing-color" value="#000000"></label>
+          <label>画笔: <input type="range" id="drawing-size" min="1" max="20" value="3"></label>
+          <button id="drawing-clear" class="toolbar-btn">清除</button>
+          <button id="drawing-save" class="toolbar-btn primary">保存</button>
+        </div>
+        <canvas id="drawing-canvas" width="300" height="200"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
